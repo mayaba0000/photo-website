@@ -19,15 +19,15 @@
     }
 
     .gallery {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(8px, 1.3vw, 20px);
-      width: 100%;
-      max-width: 1800px;
-      padding: clamp(8px, 1.5vw, 22px);
-      margin: 0 auto;
-      align-items: start;
-    }
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 20px);
+  width: 100%;
+  max-width: none;
+  padding: clamp(6px, 0.7vw, 12px);
+  margin: 0 auto;
+  align-items: start;
+}
 
     .gallery-column {
       display: flex;
@@ -44,15 +44,16 @@
     }
 
     footer {
-      text-align: center;
-      padding: 45px 12px 25px;
-      font-size: 12px;
-    }
+  text-align: center;
+  padding: 50px 12px 30px;
+  font-size: 16px;
+}
 
     footer a {
-      color: #333;
-      text-decoration: none;
-    }
+  color: #333;
+  text-decoration: none;
+  font-size: 16px;
+}
 
     footer a:hover {
       text-decoration: underline;
