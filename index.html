@@ -14,7 +14,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      background: #fff;
+      background: white;
       font-family: Arial, sans-serif;
     }
 
@@ -96,7 +96,7 @@
       border: none;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1000px) {
       .gallery {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -123,13 +123,10 @@
 <body>
 
   <main class="gallery" id="gallery">
-
     <img src="photo%20-%201.jpeg" alt="">
     <img src="photo%20-%202.jpeg" alt="">
     <img src="photo%20-%203.jpeg" alt="">
-    <img src="photo%20-%204.jpeg" alt="">
-    <img src="photo%20-%205.jpeg" alt="">
-    <img src="photo%20-%206.jpeg" alt="">
+
     <img src="photo%20-%207.jpeg" alt="">
     <img src="photo%20-%208.jpeg" alt="">
     <img src="photo%20-%209.jpeg" alt="">
@@ -142,10 +139,13 @@
     <img src="photo%20-%2016.jpeg" alt="">
     <img src="photo%20-%2017.jpeg" alt="">
     <img src="photo%20-%2018.jpeg" alt="">
-    <img src="photo%20-%2019.jpeg" alt="">
     <img src="photo%20-%2020.jpeg" alt="">
     <img src="photo%20-%2021.jpeg" alt="">
 
+    <!-- These three are intentionally at the bottom -->
+    <img src="photo%20-%204.jpeg" alt="">
+    <img src="photo%20-%205.jpeg" alt="">
+    <img src="photo%20-%206.jpeg" alt="">
   </main>
 
   <footer>
@@ -173,15 +173,19 @@
       );
 
       const width = window.innerWidth;
-      const count = width <= 600 ? 1 : width <= 900 ? 3 : 4;
+      const count = width <= 600 ? 1 : width <= 1000 ? 3 : 4;
 
       gallery.innerHTML = '';
+      gallery.style.display = 'grid';
+      gallery.style.gridTemplateColumns =
+        `repeat(${count}, minmax(0, 1fr))`;
 
       const columns = [];
 
       for (let i = 0; i < count; i++) {
         const column = document.createElement('div');
         column.className = 'gallery-column';
+        column.style.minWidth = '0';
         gallery.appendChild(column);
         columns.push(column);
       }
@@ -191,8 +195,18 @@
         columns[i % count].appendChild(img);
       });
 
-      // Place each remaining photo in the shortest column.
-      images.slice(3).forEach(img => {
+      // Balance all the middle photos.
+      images.slice(3, -3).forEach(img => {
+        const shortest = columns.reduce((a, b) =>
+          a.getBoundingClientRect().height <=
+          b.getBoundingClientRect().height ? a : b
+        );
+
+        shortest.appendChild(img);
+      });
+
+      // Put photos 4, 5 and 6 at the bottom.
+      images.slice(-3).forEach(img => {
         const shortest = columns.reduce((a, b) =>
           a.getBoundingClientRect().height <=
           b.getBoundingClientRect().height ? a : b
@@ -211,7 +225,7 @@
       resizeTimer = setTimeout(arrangeGallery, 200);
     });
 
-    gallery.addEventListener('click', (event) => {
+    gallery.addEventListener('click', event => {
       if (event.target.tagName === 'IMG') {
         lightboxImg.src = event.target.src;
         lightbox.classList.add('active');
@@ -227,13 +241,13 @@
 
     closeButton.addEventListener('click', closeLightbox);
 
-    lightbox.addEventListener('click', (event) => {
+    lightbox.addEventListener('click', event => {
       if (event.target === lightbox) {
         closeLightbox();
       }
     });
 
-    document.addEventListener('keydown', (event) => {
+    document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         closeLightbox();
       }
