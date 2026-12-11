@@ -6,70 +6,146 @@
   <title></title>
 
   <style>
-    max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-.lightbox .close {
-  position: absolute;
-  top: 15px;
-  right: 25px;
-  color: white;
-  font-size: 36px;
-  cursor: pointer;
-  font-family: Arial, sans-serif;
-}
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: #fff;
+      font-family: Arial, sans-serif;
+    }
 
-@media (max-width: 1000px) {
-  .gallery {
-    column-count: 3;
-  }
-}
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 1.3vw, 20px);
+      width: 100%;
+      max-width: 1800px;
+      padding: clamp(8px, 1.5vw, 22px);
+      margin: 0 auto;
+      align-items: start;
+    }
 
-@media (max-width: 600px) {
-  .gallery {
-    column-count: 2;
-  }
-}
+    .gallery-column {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.3vw, 20px);
+      min-width: 0;
+    }
 
-.gallery img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0 0 var(--photo-gap);
-  break-inside: avoid;
-  cursor: zoom-in;
-}
-} </style>
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    footer {
+      text-align: center;
+      padding: 45px 12px 25px;
+      font-size: 12px;
+    }
+
+    footer a {
+      color: #333;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.97);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: default;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 22px;
+      color: white;
+      font-size: 38px;
+      line-height: 1;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      background: none;
+      border: none;
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery {
+        grid-template-columns: 1fr;
+        padding: 8px;
+        gap: 12px;
+      }
+
+      .gallery-column {
+        gap: 12px;
+      }
+
+      footer {
+        padding-top: 35px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <main class="gallery">
-<main class="gallery">
-  <img src="photo%20-%201.jpeg" alt="">
-  <img src="photo%20-%202.jpeg" alt="">
-  <img src="photo%20-%203.jpeg" alt="">
-  <img src="photo%20-%204.jpeg" alt="">
-  <img src="photo%20-%205.jpeg" alt="">
-  <img src="photo%20-%206.jpeg" alt="">
-  <img src="photo%20-%207.jpeg" alt="">
-  <img src="photo%20-%208.jpeg" alt="">
-  <img src="photo%20-%209.jpeg" alt="">
-  <img src="photo%20-%2010.jpeg" alt="">
-  <img src="photo%20-%2011.jpeg" alt="">
-  <img src="photo%20-%2012.jpeg" alt="">
-  <img src="photo%20-%2013.jpeg" alt="">
-  <img src="photo%20-%2014.jpeg" alt="">
-  <img src="photo%20-%2015.jpeg" alt="">
-  <img src="photo%20-%2016.jpeg" alt="">
-  <img src="photo%20-%2017.jpeg" alt="">
-  <img src="photo%20-%2018.jpeg" alt="">
-  <img src="photo%20-%2019.jpeg" alt="">
-  <img src="photo%20-%2020.jpeg" alt="">
-  <img src="photo%20-%2021.jpeg" alt="">
+  <main class="gallery" id="gallery">
+
+    <img src="photo%20-%201.jpeg" alt="">
+    <img src="photo%20-%202.jpeg" alt="">
+    <img src="photo%20-%203.jpeg" alt="">
+    <img src="photo%20-%204.jpeg" alt="">
+    <img src="photo%20-%205.jpeg" alt="">
+    <img src="photo%20-%206.jpeg" alt="">
+    <img src="photo%20-%207.jpeg" alt="">
+    <img src="photo%20-%208.jpeg" alt="">
+    <img src="photo%20-%209.jpeg" alt="">
+    <img src="photo%20-%2010.jpeg" alt="">
+    <img src="photo%20-%2011.jpeg" alt="">
+    <img src="photo%20-%2012.jpeg" alt="">
+    <img src="photo%20-%2013.jpeg" alt="">
+    <img src="photo%20-%2014.jpeg" alt="">
+    <img src="photo%20-%2015.jpeg" alt="">
+    <img src="photo%20-%2016.jpeg" alt="">
+    <img src="photo%20-%2017.jpeg" alt="">
+    <img src="photo%20-%2018.jpeg" alt="">
+    <img src="photo%20-%2019.jpeg" alt="">
+    <img src="photo%20-%2020.jpeg" alt="">
+    <img src="photo%20-%2021.jpeg" alt="">
+
   </main>
 
   <footer>
@@ -77,37 +153,92 @@
       contact: mayabeeming@gmail.com
     </a>
   </footer>
-<div class="lightbox" id="lightbox">
-  <span class="close" id="close">&times;</span>
-  <img id="lightbox-img" src="" alt="">
-</div>
 
-<script>
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
 
-  document.querySelectorAll('.gallery img').forEach(img => {
-    img.addEventListener('click', () => {
-      lightboxImg.src = img.src;
-      lightbox.classList.add('active');
+  <script>
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeButton = document.getElementById('close');
+
+    const images = Array.from(gallery.querySelectorAll('img'));
+
+    async function arrangeGallery() {
+      await Promise.all(
+        images.map(img => img.decode().catch(() => {}))
+      );
+
+      const width = window.innerWidth;
+      const count = width <= 600 ? 1 : width <= 900 ? 3 : 4;
+
+      gallery.innerHTML = '';
+
+      const columns = [];
+
+      for (let i = 0; i < count; i++) {
+        const column = document.createElement('div');
+        column.className = 'gallery-column';
+        gallery.appendChild(column);
+        columns.push(column);
+      }
+
+      // Keep the first three photos at the top.
+      images.slice(0, 3).forEach((img, i) => {
+        columns[i % count].appendChild(img);
+      });
+
+      // Place each remaining photo in the shortest column.
+      images.slice(3).forEach(img => {
+        const shortest = columns.reduce((a, b) =>
+          a.getBoundingClientRect().height <=
+          b.getBoundingClientRect().height ? a : b
+        );
+
+        shortest.appendChild(img);
+      });
+    }
+
+    arrangeGallery();
+
+    let resizeTimer;
+
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(arrangeGallery, 200);
     });
-  });
 
-  document.getElementById('close').addEventListener('click', () => {
-    lightbox.classList.remove('active');
-  });
+    gallery.addEventListener('click', (event) => {
+      if (event.target.tagName === 'IMG') {
+        lightboxImg.src = event.target.src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    });
 
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
+    function closeLightbox() {
       lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
     }
-  });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      lightbox.classList.remove('active');
-    }
-  });
-</script>
+    closeButton.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+  </script>
+
 </body>
 </html>
