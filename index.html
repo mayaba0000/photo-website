@@ -24,8 +24,21 @@
 
 @media (max-width: 800px) {
   .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 4px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
 }
 } </style>
 </head>
