@@ -22,22 +22,24 @@
   font-family: Arial, sans-serif;
 }
 
-@media (max-width: 800px) {
- .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: clamp(8px, 1.5vw, 24px);
-  width: 100%;
-  max-width: 1600px;
-  padding: clamp(8px, 2vw, 28px);
-  margin: 0 auto;
-  align-items: start;
+@media (max-width: 1000px) {
+  .gallery {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    column-count: 2;
+  }
 }
 
 .gallery img {
   display: block;
   width: 100%;
   height: auto;
+  margin: 0 0 var(--photo-gap);
+  break-inside: avoid;
   cursor: zoom-in;
 }
 } </style>
