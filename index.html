@@ -19,15 +19,15 @@
     }
 
     .gallery {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1.3vw, 20px);
-  width: 100%;
-  max-width: none;
-  padding: clamp(6px, 0.7vw, 12px);
-  margin: 0 auto;
-  align-items: start;
-}
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 1.3vw, 20px);
+      width: 100%;
+      max-width: none;
+      padding: clamp(6px, 0.7vw, 12px);
+      margin: 0 auto;
+      align-items: start;
+    }
 
     .gallery-column {
       display: flex;
@@ -44,16 +44,16 @@
     }
 
     footer {
-  text-align: center;
-  padding: 50px 12px 30px;
-  font-size: 16px;
-}
+      text-align: center;
+      padding: 50px 12px 30px;
+      font-size: 16px;
+    }
 
     footer a {
-  color: #333;
-  text-decoration: none;
-  font-size: 16px;
-}
+      color: #333;
+      text-decoration: none;
+      font-size: 16px;
+    }
 
     footer a:hover {
       text-decoration: underline;
@@ -124,10 +124,19 @@
 <body>
 
   <main class="gallery" id="gallery">
+
+    <!-- First two existing photos -->
     <img src="photo%20-%201.jpeg" alt="">
     <img src="photo%20-%202.jpeg" alt="">
-    <img src="photo%20-%203.jpeg" alt="">
 
+    <!-- Four new photos near the top -->
+    <img src="photo22.jpg" alt="">
+    <img src="photo23.jpg" alt="">
+    <img src="photo24.jpg" alt="">
+    <img src="photo25.jpg" alt="">
+
+    <!-- Remaining existing photos -->
+    <img src="photo%20-%203.jpeg" alt="">
     <img src="photo%20-%207.jpeg" alt="">
     <img src="photo%20-%208.jpeg" alt="">
     <img src="photo%20-%209.jpeg" alt="">
@@ -147,6 +156,7 @@
     <img src="photo%20-%204.jpeg" alt="">
     <img src="photo%20-%205.jpeg" alt="">
     <img src="photo%20-%206.jpeg" alt="">
+
   </main>
 
   <footer>
@@ -191,13 +201,13 @@
         columns.push(column);
       }
 
-      // Keep the first three photos at the top.
-      images.slice(0, 3).forEach((img, i) => {
+      // Keep the first six photos at the top.
+      images.slice(0, 6).forEach((img, i) => {
         columns[i % count].appendChild(img);
       });
 
       // Balance all the middle photos.
-      images.slice(3, -3).forEach(img => {
+      images.slice(6, -3).forEach(img => {
         const shortest = columns.reduce((a, b) =>
           a.getBoundingClientRect().height <=
           b.getBoundingClientRect().height ? a : b
